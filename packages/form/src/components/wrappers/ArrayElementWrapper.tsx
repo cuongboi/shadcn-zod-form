@@ -1,7 +1,7 @@
-import React from "react";
 import { Button } from "@thietcn/form/components/ui/button";
 import { TrashIcon } from "lucide-react";
-import type { ArrayElementWrapperProps } from "../types";
+import React from "react";
+import type { ArrayElementWrapperProps } from "../../types";
 
 export const ArrayElementWrapper: React.FC<ArrayElementWrapperProps> = ({
   children,

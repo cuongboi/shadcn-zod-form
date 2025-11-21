@@ -1,21 +1,21 @@
-import { AutoFormProps, AutoFormUIComponents } from "./types";
-import { AutoForm as BaseAutoForm } from "./lib";
-import { Form } from "./components/Form";
-import { FieldWrapper } from "./components/FieldWrapper";
-import { ErrorMessage } from "./components/ErrorMessage";
-import { SubmitButton } from "./components/SubmitButton";
-import { StringField } from "./components/StringField";
-import { NumberField } from "./components/NumberField";
-import { BooleanField } from "./components/BooleanField";
-import { DateField } from "./components/DateField";
-import { SelectField } from "./components/SelectField";
-import { ObjectWrapper } from "./components/ObjectWrapper";
-import { ArrayWrapper } from "./components/ArrayWrapper";
-import { ArrayElementWrapper } from "./components/ArrayElementWrapper";
-import "@thietcn/form/styles/globals.css";
-import { type ZodTypeAny } from "zod";
+import { z } from "zod";
+import { BooleanField } from "./components/fields/BooleanField";
+import { DateField } from "./components/fields/DateField";
+import { NumberField } from "./components/fields/NumberField";
+import { SelectField } from "./components/fields/SelectField";
+import { StringField } from "./components/fields/StringField";
+import { ErrorMessage } from "./components/form/ErrorMessage";
+import { FieldWrapper } from "./components/form/FieldWrapper";
+import { Form } from "./components/form/Form";
+import { SubmitButton } from "./components/form/SubmitButton";
+import { ArrayElementWrapper } from "./components/wrappers/ArrayElementWrapper";
+import { ArrayWrapper } from "./components/wrappers/ArrayWrapper";
+import { ObjectWrapper } from "./components/wrappers/ObjectWrapper";
+import { Form as BaseForm } from "./core";
+import "./styles/globals.css";
+import { ExtendableFormProps, FormUIComponents } from "./types";
 
-const ShadcnUIComponents: AutoFormUIComponents = {
+const ShadCNUIComponents: FormUIComponents = {
   Form,
   FieldWrapper,
   ErrorMessage,
@@ -25,28 +25,29 @@ const ShadcnUIComponents: AutoFormUIComponents = {
   ArrayElementWrapper,
 };
 
-export const ShadcnAutoFormFieldComponents = {
+export const ShadcnFormFieldComponents = {
   string: StringField,
   number: NumberField,
   boolean: BooleanField,
   date: DateField,
   select: SelectField,
 } as const;
-export type FieldTypes = keyof typeof ShadcnAutoFormFieldComponents;
+export type FieldTypes = keyof typeof ShadcnFormFieldComponents;
 
-export function ShadCNForm<T extends ZodTypeAny>({
+export function ShadCNForm<T extends z.ZodObject<z.ZodRawShape>>({
   uiComponents,
   formComponents,
   ...props
-}: AutoFormProps<T>) {
+}: ExtendableFormProps<T>) {
   return (
-    <BaseAutoForm
+    <BaseForm
       {...props}
-      uiComponents={{ ...ShadcnUIComponents, ...uiComponents }}
-      formComponents={{ ...ShadcnAutoFormFieldComponents, ...formComponents }}
+      uiComponents={{ ...ShadCNUIComponents, ...uiComponents }}
+      formComponents={{ ...ShadcnFormFieldComponents, ...formComponents }}
     />
   );
 }
 
+export * from "./core";
 export * from "./types";
-export * from "./lib";
+

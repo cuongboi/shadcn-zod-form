@@ -1,19 +1,19 @@
 import { useEffect } from "react";
 import {
-  useForm,
-  FormProvider,
   DefaultValues,
-  FieldValues,
+  Path,
+  FormProvider as ReactHookFormProvider,
+  useForm
 } from "react-hook-form";
-import { AutoFormProps } from "../types";
-import { AutoFormProvider } from "./context";
-import { AutoFormField } from "./AutoFormField";
+import { z, ZodObject, ZodRawShape } from "zod";
+import { ZodProvider } from "../schema";
+import { getDefaultValues } from "../schema/default-values";
+import { FormProps } from "../types";
+import { FormField } from "./FormField";
+import { FormProvider } from "./context";
 import { parseSchema, removeEmptyValues } from "./logic";
-import { z, ZodObject } from "zod";
-import { ZodProvider } from "./schema";
-import { getDefaultValues } from "./schema/default-values";
 
-export function AutoForm<T extends z.ZodTypeAny>({
+export function Form<T extends ZodObject<ZodRawShape>, R extends z.infer<T>>({
   schema,
   onSubmit = () => {},
   defaultValues,
@@ -24,20 +24,14 @@ export function AutoForm<T extends z.ZodTypeAny>({
   withSubmit = false,
   onFormInit = () => {},
   formProps = {},
-}: AutoFormProps<T>) {
-  if (schema instanceof ZodObject === false) {
-    throw new Error("Invalid Schema");
-  }
-
-  type F = z.infer<T> extends FieldValues ? z.infer<T> : FieldValues;
-
+}: FormProps<T, R>) {
   const parsedSchema = parseSchema(new ZodProvider(schema));
-  const methods = useForm<F>({
+  const methods = useForm<R>({
     defaultValues: {
-      ...(getDefaultValues(schema) as Partial<z.infer<T>>),
+      ...getDefaultValues(schema),
       ...defaultValues,
-    } as DefaultValues<F>,
-    values: values as F,
+    } as DefaultValues<R>,
+    values: values as R,
   });
 
   useEffect(() => {
@@ -46,18 +40,20 @@ export function AutoForm<T extends z.ZodTypeAny>({
     }
   }, [onFormInit, methods]);
 
-  const handleSubmit = async (dataRaw: z.infer<T>) => {
+  const handleSubmit = async (dataRaw: R) => {
     const data = removeEmptyValues(dataRaw);
-    const validationResult = (schema as unknown as ZodObject).safeParse(data);
+    const validationResult = schema.safeParse(data);
+    type ErrorPath =  `root.${string}` | "root" | Path<R>
+
     if (validationResult.success) {
-      await onSubmit(validationResult.data as z.infer<T>, methods);
+      await onSubmit(validationResult.data as R, methods);
     } else {
       methods.clearErrors();
       let isFocused: boolean = false;
       validationResult.error.issues.forEach((error) => {
         const path = error.path.join(".");
         methods.setError(
-          path as any,
+          path as ErrorPath,
           {
             type: "custom",
             message: error.message,
@@ -69,7 +65,7 @@ export function AutoForm<T extends z.ZodTypeAny>({
 
         const correctedPath = error.path?.slice?.(0, -1);
         if (correctedPath?.length > 0) {
-          methods.setError(correctedPath.join(".") as any, {
+          methods.setError(correctedPath.join(".") as ErrorPath, {
             type: "custom",
             message: error.message,
           });
@@ -79,8 +75,8 @@ export function AutoForm<T extends z.ZodTypeAny>({
   };
 
   return (
-    <FormProvider {...methods}>
-      <AutoFormProvider
+    <ReactHookFormProvider {...methods}>
+      <FormProvider
         value={{
           schema: parsedSchema,
           uiComponents,
@@ -92,14 +88,14 @@ export function AutoForm<T extends z.ZodTypeAny>({
           {...formProps}
         >
           {parsedSchema.fields.map((field) => (
-            <AutoFormField key={field.key} field={field} path={[field.key]} />
+            <FormField key={field.key} field={field} path={[field.key]} />
           ))}
           {withSubmit && (
             <uiComponents.SubmitButton>Submit</uiComponents.SubmitButton>
           )}
           {children}
         </uiComponents.Form>
-      </AutoFormProvider>
-    </FormProvider>
+      </FormProvider>
+    </ReactHookFormProvider>
   );
 }

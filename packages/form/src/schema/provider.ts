@@ -1,18 +1,18 @@
 import * as z from "zod";
+import { SchemaProvider } from "../core/schema-provider";
+import { ParsedSchema, SchemaValidation } from "../types";
 import { getDefaultValues } from "./default-values";
 import { parseSchema } from "./schema-parser";
-import { ParsedSchema, SchemaValidation } from "../../types";
-import { SchemaProvider } from "../schema-provider";
-
-export class ZodProvider<T extends z.core.$ZodObject>
-  implements SchemaProvider<z.infer<T>>
+  
+export class ZodProvider<T extends z.ZodRawShape>
+  implements SchemaProvider<z.infer<z.ZodObject<T>>>
 {
   /**
-   * Provider to use Zod schemas for AutoForm
+   * Provider to use Zod schemas for Form
    *
    * @param schema - Zod schema to use for validation
    */
-  constructor(private schema: T) {
+  constructor(private schema: z.ZodObject<T>) {
     if (!schema) {
       throw new Error("ZodProvider: schema is required");
     }
@@ -22,7 +22,7 @@ export class ZodProvider<T extends z.core.$ZodObject>
     return parseSchema(this.schema);
   }
 
-  validateSchema(values: z.infer<T>): SchemaValidation {
+  validateSchema(values: z.infer<z.ZodObject<T>>): SchemaValidation {
     try {
       const data = z.parse(this.schema, values);
       return { success: true, data } as const;

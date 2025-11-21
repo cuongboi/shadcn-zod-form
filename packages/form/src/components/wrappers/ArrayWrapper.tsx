@@ -1,7 +1,7 @@
-import React from "react";
 import { Button } from "@thietcn/form/components/ui/button";
 import { PlusIcon } from "lucide-react";
-import type { ArrayWrapperProps } from "../types";
+import React from "react";
+import type { ArrayWrapperProps } from "../../types";
 
 export const ArrayWrapper: React.FC<ArrayWrapperProps> = ({
   label,

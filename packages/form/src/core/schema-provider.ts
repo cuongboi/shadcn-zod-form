@@ -4,12 +4,12 @@ import { ParsedSchema, SchemaValidation } from "../types";
  * Schema provider interface
  *
  * Schema providers are responsible for converting schemas from different libraries into
- * a format that AutoForm can use.
+ * a format that Form can use.
  * They also handle validating the form value and returning error messages in a consistent format.
  */
 export interface SchemaProvider<T = any> {
   /**
-   * Parse the schema into a format that AutoForm can use.
+   * Parse the schema into a format that Form can use.
    */
   parseSchema(): ParsedSchema;
 

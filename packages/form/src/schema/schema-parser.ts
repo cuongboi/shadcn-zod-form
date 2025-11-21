@@ -1,8 +1,8 @@
 import * as z from "zod";
-import { inferFieldType } from "./field-type-inference";
+import { ParsedField, ParsedSchema } from "../types";
 import { getDefaultValueInZodStack } from "./default-values";
 import { getFieldConfigInZodStack } from "./field-config";
-import { ParsedField, ParsedSchema } from "../../types";
+import { inferFieldType } from "./field-type-inference";
 
 function parseField(key: string, schema: z.ZodType): ParsedField {
   const baseSchema = getBaseSchema(schema);
@@ -44,7 +44,7 @@ function parseField(key: string, schema: z.ZodType): ParsedField {
   };
 }
 
-export function parseSchema(schema: z.core.$ZodObject): ParsedSchema {
+export function parseSchema<T extends z.ZodRawShape>(schema: z.ZodObject<T>): ParsedSchema {
   const shape = schema._zod.def.shape;
 
   const fields: ParsedField[] = Object.entries(shape).map(([key, field]) =>

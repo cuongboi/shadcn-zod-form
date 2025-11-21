@@ -1,6 +1,6 @@
 import * as z from "zod";
 
-export function getDefaultValueInZodStack(schema: z.ZodType): any {
+export function getDefaultValueInZodStack(schema: z.ZodType): unknown | undefined {
   if (schema instanceof z.ZodDefault) {
     return schema._zod.def.defaultValue;
   } else if ("innerType" in schema._zod.def) {
@@ -11,10 +11,10 @@ export function getDefaultValueInZodStack(schema: z.ZodType): any {
 
 export function getDefaultValues<T extends z.core.$ZodObject>(
   schema: T
-): Record<string, any> {
+): Record<string, unknown> {
   const shape = schema._zod.def.shape;
 
-  const defaultValues: Record<string, any> = {};
+  const defaultValues: Record<string, unknown> = {};
 
   for (const [key, field] of Object.entries(shape)) {
     const defaultValue = getDefaultValueInZodStack(field as z.ZodType);

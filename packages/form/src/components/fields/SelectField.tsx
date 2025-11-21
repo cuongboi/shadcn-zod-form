@@ -1,17 +1,16 @@
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from "@thietcn/form/components/ui/select";
-import { AutoFormFieldProps } from "../types";
 import React from "react";
+import { FormFieldProps } from "../../types";
 
-export const SelectField: React.FC<AutoFormFieldProps> = ({
+export const SelectField: React.FC<FormFieldProps> = ({
   field,
   inputProps,
-  error,
   id,
 }) => {
   const { key, ...props } = inputProps;
@@ -30,7 +29,7 @@ export const SelectField: React.FC<AutoFormFieldProps> = ({
       }}
       defaultValue={field.default}
     >
-      <SelectTrigger id={id} className={error ? "border-destructive" : ""}>
+      <SelectTrigger id={id}>
         <SelectValue placeholder="Select an option" />
       </SelectTrigger>
       <SelectContent>

@@ -1,19 +1,19 @@
 import React from "react";
-import { AutoFormField } from "./AutoFormField";
-import { useAutoForm } from "./context";
 import type { ParsedField } from "../types";
+import { FormField } from "./FormField";
+import { useForm } from "./context";
 import { getLabel } from "./label";
 
 export const ObjectField: React.FC<{
   field: ParsedField;
   path: string[];
 }> = ({ field, path }) => {
-  const { uiComponents } = useAutoForm();
+  const { uiComponents } = useForm();
 
   return (
     <uiComponents.ObjectWrapper label={getLabel(field)} field={field}>
       {Object.entries(field.schema!).map(([_key, subField]) => (
-        <AutoFormField
+        <FormField
           key={`${path.join(".")}.${subField.key}`}
           field={subField}
           path={[...path, subField.key]}

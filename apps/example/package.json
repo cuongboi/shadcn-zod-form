@@ -11,6 +11,9 @@
     "build": "bun run build.ts"
   },
   "dependencies": {
+    "@Form/mui": "^3.0.0",
+    "@Form/react": "^4.0.0",
+    "@Form/zod": "^5.0.0",
     "@hookform/resolvers": "^4.1.0",
     "@radix-ui/react-label": "^2.1.2",
     "@radix-ui/react-select": "^2.1.6",

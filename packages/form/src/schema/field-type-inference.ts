@@ -1,5 +1,5 @@
-import { FieldConfig } from "../../types";
 import * as z from "zod";
+import { FieldConfig } from "../types";
 
 export function inferFieldType(
   schema: z.ZodType,

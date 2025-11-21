@@ -1,18 +1,17 @@
 import React from "react";
 import { useFormContext } from "react-hook-form";
-import { useAutoForm } from "./context";
-// import { getLabel, ParsedField } from "@autoform/core";
-import { ObjectField } from "./ObjectField";
-import { ArrayField } from "./ArrayField";
-import type { AutoFormFieldProps, ParsedField } from "../types";
-import { getPathInObject } from "./utils";
+import type { FormFieldProps, ParsedField } from "../types";
+import { useForm } from "./context";
+import { ArrayField } from "./Field";
 import { getLabel } from "./label";
+import { ObjectField } from "./ObjectField";
+import { getPathInObject } from "./utils";
 
-export const AutoFormField: React.FC<{
+export const FormField: React.FC<{
   field: ParsedField;
   path: string[];
 }> = ({ field, path }) => {
-  const { formComponents, uiComponents } = useAutoForm();
+  const { formComponents, uiComponents } = useForm();
   const {
     register,
     formState: { errors },
@@ -26,9 +25,9 @@ export const AutoFormField: React.FC<{
   const FieldWrapper =
     field.fieldConfig?.fieldWrapper || uiComponents.FieldWrapper;
 
-  let FieldComponent: React.ComponentType<AutoFormFieldProps> = () => (
+  let FieldComponent: React.ComponentType<FormFieldProps> = () => (
     <uiComponents.ErrorMessage
-      error={`[AutoForm Configuration Error] No component found for type "${field.type}" nor a fallback`}
+      error={`[Form Configuration Error] No component found for type "${field.type}" nor a fallback`}
     />
   );
 

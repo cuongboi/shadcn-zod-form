@@ -1,6 +1,6 @@
 import React, { type ReactNode } from "react";
-import { FieldValues, UseFormReturn } from "react-hook-form";
-import type { z, ZodObject } from "zod";
+import { UseFormReturn } from "react-hook-form";
+import type { z } from "zod";
 
 export type Renderable<AdditionalRenderable = null> =
   | string
@@ -61,37 +61,35 @@ export type SchemaValidation =
   | SuccessfulSchemaValidation
   | ErrorSchemaValidation;
 
-export interface AutoFormProps<T extends z.ZodTypeAny> {
+export interface FormProps<T extends z.ZodObject<z.ZodRawShape>, R extends z.infer<T>> {
   schema: T;
   onSubmit?: (
-    values: z.infer<T> extends FieldValues ? z.infer<T> : FieldValues,
+    values: R,
     form: UseFormReturn<
-      z.infer<T> extends FieldValues ? z.infer<T> : FieldValues,
+      R,
       any,
-      z.infer<T> extends FieldValues ? z.infer<T> : FieldValues
+      R
     >
   ) => void | Promise<void>;
 
-  defaultValues?: Partial<
-    z.infer<T> extends FieldValues ? z.infer<T> : FieldValues
-  >;
-  values?: Partial<z.infer<T> extends FieldValues ? z.infer<T> : FieldValues>;
+  defaultValues?: Partial<R>;
+  values?: Partial<R>;
 
   children?: ReactNode;
-  uiComponents: AutoFormUIComponents;
-  formComponents: AutoFormFieldComponents;
+  uiComponents: FormUIComponents;
+  formComponents: FormFieldComponents;
   withSubmit?: boolean;
   onFormInit?: (
     form: UseFormReturn<
-      z.infer<T> extends FieldValues ? z.infer<T> : FieldValues,
+      R,
       any,
-      z.infer<T>
+      R
     >
   ) => void;
   formProps?: React.ComponentProps<"form"> | Record<string, any>;
 }
 
-export interface AutoFormUIComponents {
+export interface FormUIComponents {
   Form: React.ComponentType<React.ComponentProps<"form">>;
   FieldWrapper: React.ComponentType<FieldWrapperProps>;
   ErrorMessage: React.ComponentType<{ error: string }>;
@@ -101,8 +99,8 @@ export interface AutoFormUIComponents {
   ArrayElementWrapper: React.ComponentType<ArrayElementWrapperProps>;
 }
 
-export interface AutoFormFieldComponents {
-  [key: string]: React.ComponentType<AutoFormFieldProps>;
+export interface FormFieldComponents {
+  [key: string]: React.ComponentType<FormFieldProps>;
 }
 
 export interface FieldWrapperProps {
@@ -132,7 +130,7 @@ export interface ObjectWrapperProps {
   field: ParsedField;
 }
 
-export interface AutoFormFieldProps {
+export interface FormFieldProps {
   label: Renderable<ReactNode>;
   field: ParsedField;
   value: any;
@@ -142,10 +140,10 @@ export interface AutoFormFieldProps {
   inputProps: any;
 }
 
-export interface AutoFormContextType {
+export interface FormContextType {
   schema: ParsedSchema;
-  uiComponents: AutoFormUIComponents;
-  formComponents: AutoFormFieldComponents;
+  uiComponents: FormUIComponents;
+  formComponents: FormFieldComponents;
 }
 
 export type FieldConfig<
@@ -158,15 +156,15 @@ export type FieldConfig<
   CustomData
 >;
 
-export type ExtendableAutoFormProps<
-  T extends z.ZodTypeAny<NonNullable<unknown>>,
-> = Omit<AutoFormProps<T>, "uiComponents" | "formComponents"> & {
-  uiComponents?: Partial<AutoFormUIComponents>;
-  formComponents?: Partial<AutoFormFieldComponents>;
+export type ExtendableFormProps<
+  T extends z.ZodObject<z.ZodRawShape>,
+> = Omit<FormProps<T, z.infer<T>>, "uiComponents" | "formComponents"> & {
+  uiComponents?: Partial<FormUIComponents>;
+  formComponents?: Partial<FormFieldComponents>;
 };
 
-export interface AutoFormContextType {
+export interface FormContextType {
   schema: ParsedSchema;
-  uiComponents: AutoFormUIComponents;
-  formComponents: AutoFormFieldComponents;
+  uiComponents: FormUIComponents;
+  formComponents: FormFieldComponents;
 }

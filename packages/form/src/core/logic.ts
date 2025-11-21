@@ -1,5 +1,5 @@
-import { SchemaProvider } from "./schema-provider";
 import { ParsedField, ParsedSchema } from "../types";
+import { SchemaProvider } from "./schema-provider";
 
 export function parseSchema(schemaProvider: SchemaProvider): ParsedSchema {
   const schema = schemaProvider.parseSchema();

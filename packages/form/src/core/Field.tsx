@@ -1,15 +1,15 @@
 import React from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
-import { AutoFormField } from "./AutoFormField";
-import { useAutoForm } from "./context";
 import type { ParsedField } from "../types";
+import { FormField } from "./FormField";
+import { useForm } from "./context";
 import { getLabel } from "./label";
 
 export const ArrayField: React.FC<{
   field: ParsedField;
   path: string[];
 }> = ({ field, path }) => {
-  const { uiComponents } = useAutoForm();
+  const { uiComponents } = useForm();
   const { control } = useFormContext();
   const { fields, append, remove } = useFieldArray({
     control,
@@ -38,7 +38,7 @@ export const ArrayField: React.FC<{
           onRemove={() => remove(index)}
           index={index}
         >
-          <AutoFormField
+          <FormField
             field={field.schema![0]!}
             path={[...path, index.toString()]}
           />

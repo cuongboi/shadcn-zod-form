@@ -1,5 +1,5 @@
 import React from "react";
-import { ObjectWrapperProps } from "../types";
+import { ObjectWrapperProps } from "../../types";
 
 export const ObjectWrapper: React.FC<ObjectWrapperProps> = ({
   label,

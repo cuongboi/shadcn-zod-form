@@ -1,20 +1,12 @@
-import "./index.css";
 import {
-  AutoForm,
   buildFieldConfig,
   ShadCNForm,
-  type FieldTypes,
+  type FieldTypes
 } from "@thietcn/form";
+import "./index.css";
 
 import z from "zod/v4";
 
-const fieldConfig = buildFieldConfig<
-  FieldTypes,
-  {
-    // You can define custom props here
-    isImportant?: boolean;
-  }
->();
 // Define your form schema using zod
 const formSchema = z.object({
   username: z
@@ -25,6 +17,9 @@ const formSchema = z.object({
     .min(2, {
       error: "Username must be at least 2 characters.",
     }),
+  tags: z.array(z.object({
+    name: z.string(),
+  })).optional(),
   password: z
     .string({
       error: "Password is required.",
@@ -35,21 +30,15 @@ const formSchema = z.object({
     .describe("Your secure password")
     .min(8, {
       error: "Password must be at least 8 characters.",
-    })
+    }).meta({
+      fieldConfig: buildFieldConfig<FieldTypes>("string", {
+        fieldType: "password", // Use a password input
+        order: 1, // You can set the order of the fields
+      }),
+    }),
     // You can add additional config for how to render this field
     // using fieldConfig
-    .check(
-      fieldConfig<React.ReactNode, "string">({
-        description: "We recommend to use a strong password.",
-        inputProps: {
-          type: "password",
-        },
-        customData: {
-          // You can add custom data here
-          isImportant: true,
-        },
-      })
-    ),
+
   favouriteNumber: z.coerce // When using numbers and dates, you must use coerce
     .number({
       error: "Favourite number must be a number.",
