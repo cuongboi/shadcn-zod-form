@@ -1,5 +1,5 @@
 {
-  "name": "shadcn-autoform",
+  "name": "@thietcn/root",
   "private": true,
   "scripts": {
     "build": "turbo run build",

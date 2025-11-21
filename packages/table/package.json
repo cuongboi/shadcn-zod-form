@@ -1,0 +1,27 @@
+{
+  "name": "@thietcn/table",
+  "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.mjs",
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts",
+    "dev": "tsup src/index.tsx --format cjs,esm --dts --watch",
+    "lint": "eslint --ext .ts,.tsx --fix .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@thietcn/eslint-config": "*",
+    "@thietcn/typescript-config": "*",
+    "@types/node": "^22",
+    "tsup": "^8.5.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
